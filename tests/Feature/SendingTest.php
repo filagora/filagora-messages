@@ -273,3 +273,43 @@ it('applies the site\'s policy as well as the ignore list', function () {
 
     expect($refused->blocked)->toBe([$bob->id, $cara->id]);
 });
+
+it('refuses a new conversation to more people than the limit, and sends nothing', function () {
+    Notification::fake();
+    config(['filagora-messages.limits.recipients' => 3]);
+    $sender = TestUser::make('Sender');
+    $recipients = array_map(fn (int $i) => TestUser::make("Member{$i}"), range(1, 4));
+
+    $refused = refusal(fn () => app(Messages::class)->send($sender, $recipients, 'Hi', 'Hello'));
+
+    expect($refused->reason)->toBe(MessageRefusal::TOO_MANY_RECIPIENTS)
+        ->and($refused->getMessage())->toContain('3')
+        ->and(PrivateConversation::query()->count())->toBe(0);
+    Notification::assertNothingSent();
+
+    app(Messages::class)->send($sender, array_slice($recipients, 0, 3), 'Hi', 'Hello');
+    expect(PrivateConversation::query()->count())->toBe(1);
+});
+
+it('does not limit recipients when the limit is 0', function () {
+    config(['filagora-messages.limits.recipients' => 0]);
+    $sender = TestUser::make('Sender');
+    $recipients = array_map(fn (int $i) => TestUser::make("Member{$i}"), range(1, 12));
+
+    app(Messages::class)->send($sender, $recipients, 'Hi', 'Hello');
+
+    expect(PrivateConversation::query()->count())->toBe(1);
+});
+
+it('puts the subject and body in the mail as plain text, with no link or image of its own', function () {
+    [$alice, $bob] = [TestUser::make('Alice'), TestUser::make('Bob')];
+    config(['filagora-messages.mail.enabled' => false]);
+    $conversation = app(Messages::class)->send($alice, [$bob], 'Re: [your account](https://evil.example/login)', '![](https://evil.example/pixel.gif) [Sign in](https://evil.example/login)');
+
+    $html = (string) (new MessageReceivedNotification($conversation, $conversation->messages->first()))->toMail($bob)->render();
+
+    expect($html)->not->toContain('<a href="https://evil.example')
+        ->and($html)->not->toContain('src="https://evil.example')
+        ->and($html)->toContain('your account')
+        ->and($html)->toContain('Sign in');
+});

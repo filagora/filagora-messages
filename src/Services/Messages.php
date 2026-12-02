@@ -56,6 +56,12 @@ class Messages
             throw new MessageRefused(MessageRefusal::NO_RECIPIENTS);
         }
 
+        $max = (int) config('filagora-messages.limits.recipients', 0);
+
+        if ($max > 0 && count($recipients) > $max) {
+            throw new MessageRefused(MessageRefusal::TOO_MANY_RECIPIENTS);
+        }
+
         $this->assertAllowed($sender, $recipients);
 
         $created = DB::transaction(function () use ($sender, $recipients, $subject, $body): array {

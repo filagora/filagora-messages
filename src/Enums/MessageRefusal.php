@@ -10,6 +10,7 @@ namespace Filagora\Messages\Enums;
 enum MessageRefusal: string
 {
     case NO_RECIPIENTS = 'no_recipients';
+    case TOO_MANY_RECIPIENTS = 'too_many_recipients';
     case NOT_ALLOWED = 'not_allowed';
     case NOT_A_PARTICIPANT = 'not_a_participant';
     case EMPTY_BODY = 'empty_body';
@@ -20,6 +21,6 @@ enum MessageRefusal: string
 
     public function message(): string
     {
-        return __("filagora-messages::messages.refusals.{$this->value}");
+        return __("filagora-messages::messages.refusals.{$this->value}", ['max' => (int) config('filagora-messages.limits.recipients', 0)]);
     }
 }

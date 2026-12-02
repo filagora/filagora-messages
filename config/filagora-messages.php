@@ -45,6 +45,19 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Limits
+    |--------------------------------------------------------------------------
+    |
+    | The most people one new conversation may go to, so a single message cannot mail hundreds
+    | of members. 0 turns the limit off. Replies go to the people already in the conversation.
+    |
+    */
+    'limits' => [
+        'recipients' => 10,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Trash
     |--------------------------------------------------------------------------
     |
