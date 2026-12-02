@@ -5,6 +5,8 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-02
+
 ### Added
 
 - `limits.recipients` (10 by default, 0 turns it off): a new conversation may go to at most that many people, so one message cannot mail hundreds. Over it, the send is refused (`MessageRefusal::TOO_MANY_RECIPIENTS`).
