@@ -61,6 +61,8 @@ $mailbox->restore($recipient, [$conversation->id]);
   `UserUnignored` fire when a list changes. Messages already in your mailbox stay readable.
 - **Mail.** A new message is emailed to its recipients. Set `filagora-messages.mail.enabled` to
   false to notify through your own channels from the `MessageReceived` event.
+- **Recipient limit.** A new conversation may go to at most `limits.recipients` people (10 by
+  default, 0 for no limit); over it, `send()` refuses with `MessageRefusal::TOO_MANY_RECIPIENTS`.
 - **Trash.** `filagora:messages:purge-trashed` (schedule it daily) removes copies trashed more than
   `trash.retention_days` ago, then conversations nobody keeps. Core's retention run does the same.
   `ConversationsPurging` fires first so you can remove attachments.

@@ -5,6 +5,18 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `limits.recipients` (10 by default, 0 turns it off): a new conversation may go to at most that many people, so one message cannot mail hundreds. Over it, the send is refused (`MessageRefusal::TOO_MANY_RECIPIENTS`).
+
+### Fixed
+
+- The new-message email puts the subject and the message text in as plain text, so a Markdown link or image in them no longer appears in the mail.
+
+### Changed
+
+- Requires `filagora/filagora-core` 0.2.8 or later (for `MailText`).
+
 ## [0.3.3] - 2026-11-14
 
 ### Changed

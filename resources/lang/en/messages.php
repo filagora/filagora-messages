@@ -10,6 +10,7 @@ return [
     ],
     'refusals' => [
         'no_recipients' => 'Choose at least one recipient.',
+        'too_many_recipients' => 'A message can go to at most :max people at once.',
         'not_allowed' => 'One or more recipients cannot be messaged.',
         'not_a_participant' => 'You are not part of this conversation.',
         'empty_body' => 'Write a message.',

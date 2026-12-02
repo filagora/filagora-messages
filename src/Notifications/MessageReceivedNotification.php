@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Filagora\Messages\Notifications;
 
+use Filagora\Core\Support\MailText;
 use Filagora\Messages\Models\PrivateConversation;
 use Filagora\Messages\Models\PrivateMessage;
 use Illuminate\Bus\Queueable;
@@ -34,8 +35,8 @@ final class MessageReceivedNotification extends Notification implements ShouldQu
     {
         $mail = (new MailMessage)
             ->subject(__('filagora-messages::messages.received.subject', ['subject' => $this->conversation->subject]))
-            ->line(__('filagora-messages::messages.received.intro', ['subject' => $this->conversation->subject]))
-            ->line(Str::limit(trim(strip_tags($this->message->body)), 300));
+            ->line(MailText::line('filagora-messages::messages.received.intro', ['subject' => $this->conversation->subject]))
+            ->line(MailText::plain(Str::limit(trim(strip_tags($this->message->body)), 300)));
 
         $name = config('filagora-messages.mail.routes.conversation');
 
