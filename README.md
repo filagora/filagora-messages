@@ -101,6 +101,10 @@ differs. Publish it with `php artisan vendor:publish --tag=filagora-messages-con
 Extend through documented contracts, events and registries. Anything not documented
 is `@internal`.
 
+Step-by-step guides: [send and read private messages](docs/send-and-read-private-messages.md),
+[decide who may message whom](docs/decide-who-may-message-whom.md) and
+[notify recipients and clean up](docs/notify-recipients-and-clean-up.md).
+
 ## Testing
 
 ```bash
